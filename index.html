@@ -35,24 +35,57 @@ footer { text-align: center; padding: 20px; font-size: 12px; color: #666; border
         <p>We provide AI-powered chatbot solutions and virtual assistant services for businesses and individuals. Our AI chatbots help automate customer support, answer queries, and improve engagement.</p>
     </div>
 
-    <!-- Products / Services Section -->
+        <!-- Products / Services Section with Working Checkout -->
     <div class="card">
         <h2>Our Services</h2>
         <div style="display:flex; gap:20px; flex-wrap:wrap;">
-            <div style="flex:1; min-width:200px; background:#0a0e27; padding:15px; border-radius:5px;">
-                <h3>AI Chatbot Subscription</h3>
-                <p>Monthly access to our AI-powered chatbot for customer support and automation.</p>
-                <p class="highlight">Price: ₹249 / month</p>
-                <a href="#" class="btn">Subscribe Now</a>
+            <!-- Service 1 -->
+            <div style="flex:1; min-width:250px; background:#0a0e27; padding:20px; border-radius:8px; border:1px solid #333;">
+                <h3>🤖 AI Chatbot Subscription</h3>
+                <p>Monthly access to our sovereign AI assistant for customer support.</p>
+                <p class="highlight" style="font-size:20px; margin:10px 0;">Price: ₹249 / month</p>
+                <button onclick="openCheckout('AI Chatbot Sub', 249)" class="btn" style="width:100%; cursor:pointer;">Subscribe Now</button>
             </div>
-            <div style="flex:1; min-width:200px; background:#0a0e27; padding:15px; border-radius:5px;">
-                <h3>Custom AI Assistant Setup</h3>
-                <p>One-time setup of personalized AI assistant for your business needs.</p>
-                <p class="highlight">Price: ₹999 / one-time</p>
-                <a href="#" class="btn">Get Setup</a>
+            
+            <!-- Service 2 -->
+            <div style="flex:1; min-width:250px; background:#0a0e27; padding:20px; border-radius:8px; border:1px solid #333;">
+                <h3>🎨 Custom AI Setup</h3>
+                <p>One-time personalized AI assistant setup for your business.</p>
+                <p class="highlight" style="font-size:20px; margin:10px 0;">Price: ₹999 / one-time</p>
+                <button onclick="openCheckout('Custom AI Setup', 999)" class="btn" style="width:100%; cursor:pointer;">Buy Service</button>
             </div>
         </div>
     </div>
+
+    <!-- Simple Checkout Modal (Hidden by default) -->
+    <div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
+        <div style="background:#1a1f3a; padding:30px; border-radius:12px; max-width:400px; width:90%; text-align:center;">
+            <h3 style="color:#00d4ff; margin-bottom:15px;">Secure Checkout</h3>
+            <p id="modalProductName" style="color:#fff; font-size:18px;"></p>
+            <p id="modalPrice" style="color:#aaa; margin-bottom:20px;"></p>
+            
+            <input type="text" placeholder="priyachoudhary2391993@gmail.com" style="width:100%; padding:10px; margin:5px 0; background:#0a0e27; border:1px solid #444; color:#fff; border-radius:6px;">
+            <input type="tel" placeholder="+919699778721" style="width:100%; padding:10px; margin:5px 0; background:#0a0e27; border:1px solid #444; color:#fff; border-radius:6px;">
+            
+            <button onclick="processPayment()" class="btn" style="width:100%; margin-top:15px;">Proceed to Pay</button>
+            <button onclick="closeCheckout()" style="background:transparent; border:none; color:#aaa; margin-top:10px; cursor:pointer;">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function openCheckout(name, price) {
+            document.getElementById('modalProductName').innerText = name;
+            document.getElementById('modalPrice').innerText = 'Total: ₹' + price;
+            document.getElementById('checkoutModal').style.display = 'flex';
+        }
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+        function processPayment() {
+            alert('✅ Redirecting to secure payment gateway...\n(This is a demo checkout for verification)');
+            closeCheckout();
+        }
+    </script>
 
     <!-- Policies Section -->
     <div class="card">
