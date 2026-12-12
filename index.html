@@ -10,10 +10,12 @@ header { background: #1a1f3a; padding: 20px; text-align: center; border-bottom: 
 h1 { color: #00d4ff; margin: 0; }
 .container { max-width: 800px; margin: 0 auto; padding: 20px; }
 .card { background: #1a1f3a; padding: 20px; margin: 20px 0; border-radius: 8px; border: 1px solid #333; }
-.btn { display: inline-block; background: #00d4ff; color: #000; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 10px; }
+.btn { display: inline-block; background: #00d4ff; color: #000; padding: 12px 24px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 16px; width: 100%; }
+.btn:hover { background: #00b8e0; }
 .policy-text { font-size: 14px; color: #ccc; text-align: justify; }
 footer { text-align: center; padding: 20px; font-size: 12px; color: #666; border-top: 1px solid #333; margin-top: 40px; }
-.highlight { color: #00d4ff; font-weight: bold; }
+.highlight { color: #00d4ff; font-weight: bold; font-size: 20px; }
+.service-box { background: #0a0e27; padding: 20px; border-radius: 8px; border: 1px solid #333; margin: 10px 0; }
 </style>
 </head>
 <body>
@@ -25,75 +27,42 @@ footer { text-align: center; padding: 20px; font-size: 12px; color: #666; border
 
 <div class="container">
 
-    <!-- Business Info Section -->
+    <!-- Business Info -->
     <div class="card">
         <h2>About Us</h2>
         <p><strong>Business Legal Name:</strong> INFINITE AI (sudhir kumar)</p>
         <p><strong>Registered Address:</strong> [bhalsona,meerut,uttar pradesh,india]</p>
         <p><strong>Contact Email:</strong> priyachoudhary2391993@gmail.com</p>
         <p><strong>Contact Phone:</strong> [+919699778721]</p>
-        <p>We provide AI-powered chatbot solutions and virtual assistant services for businesses and individuals. Our AI chatbots help automate customer support, answer queries, and improve engagement.</p>
+        <p>We provide AI-powered chatbot solutions and virtual assistant services for businesses and individuals.</p>
     </div>
 
-        <!-- Products / Services Section with Working Checkout -->
+    <!-- Services with Working Buttons -->
     <div class="card">
         <h2>Our Services</h2>
-        <div style="display:flex; gap:20px; flex-wrap:wrap;">
-            <!-- Service 1 -->
-            <div style="flex:1; min-width:250px; background:#0a0e27; padding:20px; border-radius:8px; border:1px solid #333;">
-                <h3>🤖 AI Chatbot Subscription</h3>
-                <p>Monthly access to our sovereign AI assistant for customer support.</p>
-                <p class="highlight" style="font-size:20px; margin:10px 0;">Price: ₹249 / month</p>
-                <button onclick="openCheckout('AI Chatbot Sub', 249)" class="btn" style="width:100%; cursor:pointer;">Subscribe Now</button>
-            </div>
-            
-            <!-- Service 2 -->
-            <div style="flex:1; min-width:250px; background:#0a0e27; padding:20px; border-radius:8px; border:1px solid #333;">
-                <h3>🎨 Custom AI Setup</h3>
-                <p>One-time personalized AI assistant setup for your business.</p>
-                <p class="highlight" style="font-size:20px; margin:10px 0;">Price: ₹999 / one-time</p>
-                <button onclick="openCheckout('Custom AI Setup', 999)" class="btn" style="width:100%; cursor:pointer;">Buy Service</button>
-            </div>
+        
+        <div class="service-box">
+            <h3>🤖 AI Chatbot Subscription</h3>
+            <p>Monthly access to our AI-powered chatbot for customer support and automation.</p>
+            <p class="highlight">Price: ₹249 / month</p>
+            <button class="btn" onclick="openCheckout('AI Chatbot Subscription', 249)">Subscribe Now</button>
+        </div>
+
+        <div class="service-box">
+            <h3>🎨 Custom AI Assistant Setup</h3>
+            <p>One-time setup of personalized AI assistant for your business needs.</p>
+            <p class="highlight">Price: ₹999 / one-time</p>
+            <button class="btn" onclick="openCheckout('Custom AI Setup', 999)">Buy Service</button>
         </div>
     </div>
 
-    <!-- Simple Checkout Modal (Hidden by default) -->
-    <div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
-        <div style="background:#1a1f3a; padding:30px; border-radius:12px; max-width:400px; width:90%; text-align:center;">
-            <h3 style="color:#00d4ff; margin-bottom:15px;">Secure Checkout</h3>
-            <p id="modalProductName" style="color:#fff; font-size:18px;"></p>
-            <p id="modalPrice" style="color:#aaa; margin-bottom:20px;"></p>
-            
-            <input type="text" placeholder="priyachoudhary2391993@gmail.com" style="width:100%; padding:10px; margin:5px 0; background:#0a0e27; border:1px solid #444; color:#fff; border-radius:6px;">
-            <input type="tel" placeholder="+919699778721" style="width:100%; padding:10px; margin:5px 0; background:#0a0e27; border:1px solid #444; color:#fff; border-radius:6px;">
-            
-            <button onclick="processPayment()" class="btn" style="width:100%; margin-top:15px;">Proceed to Pay</button>
-            <button onclick="closeCheckout()" style="background:transparent; border:none; color:#aaa; margin-top:10px; cursor:pointer;">Cancel</button>
-        </div>
-    </div>
-
-    <script>
-        function openCheckout(name, price) {
-            document.getElementById('modalProductName').innerText = name;
-            document.getElementById('modalPrice').innerText = 'Total: ₹' + price;
-            document.getElementById('checkoutModal').style.display = 'flex';
-        }
-        function closeCheckout() {
-            document.getElementById('checkoutModal').style.display = 'none';
-        }
-        function processPayment() {
-            alert('✅ Redirecting to secure payment gateway...\n(This is a demo checkout for verification)');
-            closeCheckout();
-        }
-    </script>
-
-    <!-- Policies Section -->
+    <!-- Policies -->
     <div class="card">
         <h2>Terms & Conditions</h2>
         <p class="policy-text">By using our services, you agree to these terms. All services are provided "as is". We reserve the right to modify services at any time. Users must be 18+ years old.</p>
         
         <h2>Refund & Cancellation Policy</h2>
-        <p class="policy-text">No refunds will be issued once the service is activated or digital content is delivered. Cancellations must be requested 24 hours before the billing cycle. For technical issues, please contact support.</p>
+        <p class="policy-text">No refunds will be issued once the service is activated. Cancellations must be requested 24 hours before the billing cycle. For technical issues, contact support.</p>
         
         <h2>Privacy Policy</h2>
         <p class="policy-text">We value your privacy. We collect basic information (name, email) solely for service delivery. We do not share data with third parties except payment processors.</p>
@@ -105,6 +74,36 @@ footer { text-align: center; padding: 20px; font-size: 12px; color: #666; border
     <p>&copy; 2026 Infinite AI. All Rights Reserved.</p>
     <p>Udyam Registration: [UDYAM-UP-56-0190162]</p>
 </footer>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:#1a1f3a; padding:30px; border-radius:12px; max-width:400px; width:90%; text-align:center; border: 2px solid #00d4ff;">
+        <h3 style="color:#00d4ff; margin-bottom:15px;">🔒 Secure Checkout</h3>
+        <p id="modalProductName" style="color:#fff; font-size:18px; font-weight:bold;"></p>
+        <p id="modalPrice" style="color:#00d4ff; font-size:22px; margin: 15px 0;"></p>
+        
+        <input type="text" placeholder="priyachoudhary2391993@gmail.com" style="width:100%; padding:12px; margin:8px 0; background:#0a0e27; border:1px solid #444; color:#fff; border-radius:6px; box-sizing:border-box;">
+        <input type="tel" placeholder="+919699778721" style="width:100%; padding:12px; margin:8px 0; background:#0a0e27; border:1px solid #444; color:#fff; border-radius:6px; box-sizing:border-box;">
+        
+        <button class="btn" onclick="processPayment()" style="margin-top:15px;">Proceed to Pay ₹</button>
+        <button onclick="closeCheckout()" style="background:transparent; border:1px solid #666; color:#aaa; padding:10px 20px; border-radius:6px; margin-top:10px; cursor:pointer; width:100%;">Cancel</button>
+    </div>
+</div>
+
+<script>
+function openCheckout(name, price) {
+    document.getElementById('modalProductName').innerText = name;
+    document.getElementById('modalPrice').innerText = 'Total: ₹' + price;
+    document.getElementById('checkoutModal').style.display = 'flex';
+}
+function closeCheckout() {
+    document.getElementById('checkoutModal').style.display = 'none';
+}
+function processPayment() {
+    alert('✅ Redirecting to secure payment gateway...\n\n(This is a demo checkout for verification purposes)');
+    closeCheckout();
+}
+</script>
 
 </body>
 </html>
